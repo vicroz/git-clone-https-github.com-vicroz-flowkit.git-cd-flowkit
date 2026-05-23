@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Golden Hours — The Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blush:       #F2D4D7;
+    --blush-light: #FAF0F1;
+    --blush-mid:   #E0B3BB;
+    --mauve:       #C4879A;
+    --mauve-dark:  #9E5F72;
+    --mauve-deep:  #6D3A4A;
+    --gold:        #C9A96E;
+    --gold-light:  #EDD9B0;
+    --gold-dark:   #9E7A42;
+    --ivory:       #FDF8F2;
+    --ivory-mid:   #F5EDE0;
+    --ivory-dark:  #E8DCCC;
+    --charcoal:    #3D2E35;
+    --muted:       #8A6F78;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--ivory);
+    color: var(--charcoal);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── UTILITY ── */
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+  .serif { font-family: var(--serif); }
+  .gold-rule {
+    display: flex; align-items: center; gap: 1rem; margin: 0 auto;
+    width: fit-content;
+  }
+  .gold-rule span { height: 1px; width: 60px; background: var(--gold); display: block; }
+  .gold-rule i { color: var(--gold); font-size: 12px; letter-spacing: 3px; }
+
+  /* ── HEADER / NAV ── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,248,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ivory-dark);
+  }
+  nav {
+    max-width: 1080px; margin: 0 auto; padding: 0 2rem;
+    height: 64px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-style: italic;
+    color: var(--mauve-deep);
+    letter-spacing: 0.5px;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a {
+    font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--mauve-dark); }
+  .nav-cta {
+    padding: 9px 22px;
+    background: var(--mauve-deep);
+    color: white !important;
+    border-radius: 2px;
+    font-size: 11px !important;
+    letter-spacing: 2px !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--mauve-dark) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    padding-top: 120px;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,212,215,0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); font-weight: 400; margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(48px, 6vw, 76px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--mauve-deep);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-dark);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 15px; color: var(--muted); font-weight: 300;
+    line-height: 1.8; max-width: 420px; margin-bottom: 2.5rem;
+  }
+
+  .hero-actions { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 32px;
+    background: var(--mauve-deep);
+    color: white;
+    font-family: var(--sans);
+    font-size: 12px; font-weight: 400;
+    letter-spacing: 2px; text-transform: uppercase;
+    border: none; border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-primary:hover { background: var(--mauve-dark); transform: translateY(-1px); }
+  .btn-primary svg { width: 14px; height: 14px; transition: transform 0.2s; }
+  .btn-primary:hover svg { transform: translateY(2px); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 12px; font-weight: 400;
+    letter-spacing: 2px; text-transform: uppercase;
+    border: 1px solid var(--blush-mid);
+    border-radius: 2px; cursor: pointer; text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-ghost:hover { border-color: var(--mauve); color: var(--mauve-dark); }
+
+  /* Hero visual — mock planner spread */
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .planner-mockup {
+    width: 100%; max-width: 440px;
+    animation: floatUp 0.9s ease both;
+  }
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SVG planner spread */
+  .spread-wrap { position: relative; }
+  .spread-shadow {
+    position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%);
+    width: 85%; height: 30px;
+    background: radial-gradient(ellipse, rgba(110,58,74,0.18) 0%, transparent 70%);
+  }
+
+  /* ── SOCIAL PROOF STRIP ── */
+  .proof-strip {
+    background: var(--mauve-deep);
+    padding: 1.25rem 0;
+    overflow: hidden;
+  }
+  .proof-inner {
+    display: flex; align-items: center; justify-content: center;
+    gap: 3rem; flex-wrap: wrap;
+    max-width: 1080px; margin: 0 auto; padding: 0 2rem;
+  }
+  .proof-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: rgba(255,255,255,0.8); font-weight: 300;
+  }
+  .proof-item .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+
+  /* ── FEATURES ── */
+  .features {
+    padding: 8rem 0 6rem;
+    background: var(--ivory);
+  }
+  .section-head { text-align: center; margin-bottom: 4rem; }
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem; display: block;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 300; color: var(--mauve-deep); line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold-dark); }
+  .section-sub { font-size: 15px; color: var(--muted); font-weight: 300; max-width: 500px; margin: 0 auto; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5px;
+    background: var(--ivory-dark);
+    border: 1.5px solid var(--ivory-dark);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .feature-tile {
+    background: var(--ivory);
+    padding: 2.5rem 2rem;
+    transition: background 0.25s;
+  }
+  .feature-tile:hover { background: var(--blush-light); }
+  .feature-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--blush);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+    font-size: 18px; color: var(--mauve-dark);
+  }
+  .feature-name {
+    font-family: var(--serif);
+    font-size: 20px; font-weight: 400;
+    color: var(--mauve-deep); margin-bottom: 0.5rem;
+  }
+  .feature-desc {
+    font-size: 13px; color: var(--muted);
+    font-weight: 300; line-height: 1.7;
+  }
+
+  /* ── LAYOUTS SHOWCASE ── */
+  .layouts {
+    padding: 7rem 0;
+    background: var(--blush-light);
+  }
+  .layouts-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 5rem; align-items: center;
+  }
+  .layouts-text .section-head { text-align: left; }
+  .layouts-text .section-head .section-sub { margin: 0; }
+
+  .layout-tabs { display: flex; gap: 0; margin: 2rem 0 1.5rem; border: 1px solid var(--blush-mid); border-radius: 4px; overflow: hidden; width: fit-content; }
+  .ltab { padding: 9px 20px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); background: var(--ivory); cursor: pointer; border-right: 1px solid var(--blush-mid); transition: all 0.2s; }
+  .ltab:last-child { border-right: none; }
+  .ltab.active { background: var(--mauve-deep); color: white; }
+
+  .layout-list { list-style: none; }
+  .layout-list li {
+    padding: 10px 0; border-bottom: 1px solid var(--ivory-dark);
+    font-size: 14px; color: var(--muted);
+    display: flex; align-items: center; gap: 10px; font-weight: 300;
+  }
+  .layout-list li:last-child { border-bottom: none; }
+  .layout-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+  /* Mini planner page previews */
+  .pages-stack { position: relative; height: 360px; }
+  .page-card {
+    position: absolute;
+    width: 200px; border-radius: 6px;
+    border: 1px solid var(--blush-mid);
+    background: white;
+    padding: 16px;
+    box-shadow: 0 8px 32px rgba(110,58,74,0.10);
+    transition: transform 0.3s;
+  }
+  .page-card:nth-child(1) { top: 0; left: 0; transform: rotate(-4deg); z-index: 1; }
+  .page-card:nth-child(2) { top: 40px; left: 60px; transform: rotate(1.5deg); z-index: 2; }
+  .page-card:nth-child(3) { top: 90px; left: 120px; z-index: 3; }
+  .pages-stack:hover .page-card:nth-child(1) { transform: rotate(-6deg) translateX(-10px); }
+  .pages-stack:hover .page-card:nth-child(3) { transform: translateX(10px); }
+
+  .pc-header { height: 10px; border-radius: 2px; background: var(--blush-mid); margin-bottom: 10px; }
+  .pc-header.gold { background: var(--gold-light); }
+  .pc-line { height: 5px; background: var(--ivory-dark); border-radius: 2px; margin-bottom: 5px; }
+  .pc-line.s { width: 60%; }
+  .pc-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 3px; margin-top: 8px; }
+  .pc-cell { height: 14px; background: var(--ivory-dark); border-radius: 2px; font-size: 6px; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+  .pc-cell.m { background: var(--blush-mid); }
+
+  /* ── WHAT'S INSIDE ── */
+  .inside {
+    padding: 7rem 0;
+    background: var(--ivory);
+  }
+  .inside-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    background: var(--ivory-dark);
+    margin-top: 3.5rem;
+    border-radius: 4px; overflow: hidden;
+  }
+  .inside-item {
+    background: var(--ivory);
+    padding: 2rem;
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    transition: background 0.2s;
+  }
+  .inside-item:hover { background: var(--blush-light); }
+  .inside-num {
+    font-family: var(--serif);
+    font-size: 42px; font-weight: 300; line-height: 1;
+    color: var(--blush-mid); flex-shrink: 0; width: 36px;
+  }
+  .inside-body {}
+  .inside-name {
+    font-family: var(--serif); font-size: 18px;
+    color: var(--mauve-deep); margin-bottom: 4px;
+  }
+  .inside-desc { font-size: 13px; color: var(--muted); font-weight: 300; line-height: 1.6; }
+
+  /* ── FORMATS ── */
+  .formats {
+    padding: 7rem 0;
+    background: var(--mauve-deep);
+  }
+  .formats .section-title { color: var(--blush-light); }
+  .formats .section-eyebrow { color: var(--gold-light); }
+  .formats .section-sub { color: rgba(242,212,215,0.7); }
+
+  .formats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .format-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(242,212,215,0.2);
+    border-radius: 4px;
+    padding: 2rem 1.75rem;
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .format-card:hover {
+    background: rgba(255,255,255,0.10);
+    border-color: rgba(201,169,110,0.5);
+  }
+  .format-icon {
+    font-size: 28px; color: var(--gold); margin-bottom: 1rem;
+    display: block;
+  }
+  .format-name {
+    font-family: var(--serif); font-size: 20px;
+    color: var(--blush-light); margin-bottom: 0.5rem; font-weight: 300;
+  }
+  .format-desc { font-size: 12px; color: rgba(242,212,215,0.6); font-weight: 300; line-height: 1.7; }
+  .format-tag {
+    display: inline-block; margin-top: 1rem;
+    padding: 4px 12px; border-radius: 20px;
+    background: rgba(201,169,110,0.15); border: 1px solid rgba(201,169,110,0.3);
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gold-light);
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    padding: 7rem 0;
+    background: var(--blush-light);
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .testi-card {
+    background: white; border-radius: 4px;
+    border: 1px solid var(--blush-mid);
+    padding: 2rem;
+  }
+  .testi-stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 1rem; }
+  .testi-text {
+    font-family: var(--serif); font-size: 17px; font-style: italic;
+    color: var(--mauve-deep); line-height: 1.65; margin-bottom: 1.25rem;
+    font-weight: 300;
+  }
+  .testi-name { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    padding: 8rem 0;
+    background: var(--ivory);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 800px; height: 800px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,212,215,0.35) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .cta-inner { position: relative; z-index: 1; }
+  .cta-price {
+    display: flex; align-items: baseline; justify-content: center; gap: 8px;
+    margin: 2rem 0;
+  }
+  .cta-amount {
+    font-family: var(--serif); font-size: 64px; font-weight: 300;
+    color: var(--mauve-deep); line-height: 1;
+  }
+  .cta-label { font-size: 13px; color: var(--muted); font-weight: 300; }
+  .cta-includes {
+    font-size: 13px; color: var(--muted); margin-bottom: 2.5rem;
+    font-weight: 300; letter-spacing: 0.3px;
+  }
+  .cta-actions { display: flex; align-items: center; justify-content: center; gap: 1.25rem; flex-wrap: wrap; }
+
+  .btn-buy {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 18px 44px;
+    background: var(--mauve-deep);
+    color: white;
+    font-family: var(--sans);
+    font-size: 12px; font-weight: 400;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    border: none; border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-buy:hover { background: var(--mauve-dark); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(110,58,74,0.22); }
+
+  /* ── SAMPLE MODAL ── */
+  .modal-backdrop {
+    display: none;
+    position: fixed; inset: 0; z-index: 500;
+    background: rgba(61,46,53,0.6);
+    backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+    padding: 1.5rem;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--ivory); border-radius: 8px;
+    max-width: 480px; width: 100%;
+    padding: 2.5rem; position: relative;
+    animation: modalIn 0.3s ease both;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; cursor: pointer;
+    font-size: 20px; color: var(--muted); line-height: 1;
+  }
+  .modal-title {
+    font-family: var(--serif); font-size: 28px; font-style: italic;
+    color: var(--mauve-deep); margin-bottom: 0.5rem;
+  }
+  .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 2rem; font-weight: 300; }
+  .modal-field { margin-bottom: 1rem; }
+  .modal-field label { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .modal-field input {
+    width: 100%; padding: 12px 14px;
+    border: 1px solid var(--blush-mid); border-radius: 3px;
+    background: white; font-family: var(--sans); font-size: 14px;
+    color: var(--charcoal); outline: none; transition: border-color 0.2s;
+  }
+  .modal-field input:focus { border-color: var(--mauve); }
+  .modal-field input::placeholder { color: var(--blush-mid); }
+  .modal-submit {
+    width: 100%; padding: 14px;
+    background: var(--mauve-deep); color: white;
+    border: none; border-radius: 3px; cursor: pointer;
+    font-family: var(--sans); font-size: 12px;
+    letter-spacing: 2px; text-transform: uppercase;
+    transition: background 0.2s; margin-top: 0.5rem;
+  }
+  .modal-submit:hover { background: var(--mauve-dark); }
+  .modal-note { font-size: 11px; color: var(--blush-mid); text-align: center; margin-top: 1rem; }
+  .modal-success { text-align: center; padding: 1rem 0; }
+  .modal-success .big-icon { font-size: 40px; color: var(--gold); margin-bottom: 1rem; }
+  .modal-success p { font-size: 14px; color: var(--muted); font-weight: 300; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 3rem 0 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: var(--serif); font-size: 26px; font-style: italic;
+    color: var(--blush-light); margin-bottom: 0.75rem; display: block;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline { font-size: 12px; color: rgba(242,212,215,0.4); letter-spacing: 1.5px; margin-bottom: 2rem; font-weight: 300; }
+  .footer-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .footer-links a { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(242,212,215,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-copy { font-size: 11px; color: rgba(242,212,215,0.2); }
+
+  /* ── ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; text-align: center; gap: 3rem; }
+    .hero::before, .hero::after { display: none; }
+    .hero-eyebrow { justify-content: center; }
+    .hero-desc { margin: 0 auto 2rem; }
+    .hero-actions { justify-content: center; }
+    .nav-links { display: none; }
+    .layouts-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .pages-stack { height: 260px; }
+    .page-card { width: 150px; }
+  }
+
+  /* Tabler icons CDN */
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.5.0/dist/tabler-icons.min.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <nav>
+    <a href="#" class="nav-logo">Golden <span>Hours</span></a>
+    <div class="nav-links">
+      <a href="#inside">Inside</a>
+      <a href="#formats">Formats</a>
+      <a href="#cta" class="nav-cta">Shop Now</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero container" style="padding-bottom: 4rem;">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Undated · A5 · Print + Digital</div>
+    <h1 class="hero-title">
+      Plan with<br>
+      <em>golden</em>
+      intention.
+    </h1>
+    <p class="hero-desc">
+      A thoughtfully designed planner for the woman who leads with grace and lives on purpose — beautifully formatted, undated, and yours for every season of life.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+        Download Free Sample
+      </button>
+      <a href="#cta" class="btn-ghost">Shop the Full Planner</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="planner-mockup">
+      <div class="spread-wrap">
+        <svg viewBox="0 0 440 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:8px;display:block;">
+          <defs>
+            <filter id="pageShadow" x="-5%" y="-5%" width="115%" height="115%">
+              <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="rgba(110,58,74,0.12)"/>
+            </filter>
+          </defs>
+
+          <!-- Left page (monthly) -->
+          <rect x="4" y="4" width="208" height="332" rx="4" fill="white" filter="url(#pageShadow)"/>
+          <rect x="4" y="4" width="208" height="332" rx="4" fill="none" stroke="#E0B3BB" stroke-width="0.5"/>
+
+          <!-- Left page header -->
+          <rect x="16" y="16" width="184" height="28" rx="2" fill="#F2D4D7"/>
+          <text x="108" y="35" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="14" font-style="italic" fill="#6D3A4A">Month at a Glance</text>
+
+          <!-- Day headers -->
+          <g font-family="Jost, sans-serif" font-size="7" fill="#8A6F78" letter-spacing="0.5">
+            <text x="24"  y="57">S</text><text x="50"  y="57">M</text><text x="76"  y="57">T</text>
+            <text x="102" y="57">W</text><text x="128" y="57">T</text><text x="154" y="57">F</text><text x="180" y="57">S</text>
+          </g>
+
+          <!-- Calendar grid -->
+          <g>
+            <!-- Row 1 -->
+            <rect x="16"  y="62" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="42"  y="62" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="68"  y="62" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="94"  y="62" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="120" y="62" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="146" y="62" width="22" height="22" rx="2" fill="#F2D4D7"/><!-- highlight -->
+            <rect x="172" y="62" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <!-- Row 2 -->
+            <rect x="16"  y="88" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="42"  y="88" width="22" height="22" rx="2" fill="#EDD9B0"/><!-- gold event -->
+            <rect x="68"  y="88" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="94"  y="88" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="120" y="88" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="146" y="88" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="172" y="88" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <!-- Row 3 -->
+            <rect x="16"  y="114" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="42"  y="114" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="68"  y="114" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="94"  y="114" width="22" height="22" rx="2" fill="#F2D4D7"/>
+            <rect x="120" y="114" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="146" y="114" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="172" y="114" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <!-- Row 4 -->
+            <rect x="16"  y="140" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="42"  y="140" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="68"  y="140" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="94"  y="140" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="120" y="140" width="22" height="22" rx="2" fill="#EDD9B0"/>
+            <rect x="146" y="140" width="22" height="22" rx="2" fill="#F5EDE0"/>
+            <rect x="172" y="140" width="22" height="22" rx="2" fill="#F5EDE0"/>
+          </g>
+
+          <!-- Notes lines below calendar -->
+          <text x="16" y="186" font-family="Jost,sans-serif" font-size="7" fill="#8A6F78" letter-spacing="1">NOTES FOR THE MONTH</text>
+          <rect x="16" y="192" width="184" height="0.5" fill="#E8DCCC"/>
+          <rect x="16" y="204" width="184" height="0.5" fill="#E8DCCC"/>
+          <rect x="16" y="216" width="184" height="0.5" fill="#E8DCCC"/>
+          <rect x="16" y="228" width="184" height="0.5" fill="#E8DCCC"/>
+          <rect x="16" y="240" width="184" height="0.5" fill="#E8DCCC"/>
+          <rect x="16" y="252" width="184" height="0.5" fill="#E8DCCC"/>
+          <rect x="16" y="264" width="184" height="0.5" fill="#E8DCCC"/>
+          <rect x="16" y="276" width="184" height="0.5" fill="#E8DCCC"/>
+
+          <!-- Left page goals area -->
+          <text x="16" y="300" font-family="Jost,sans-serif" font-size="7" fill="#8A6F78" letter-spacing="1">THIS MONTH'S INTENTION</text>
+          <rect x="16" y="306" width="184" height="22" rx="3" fill="#FAF0F1" stroke="#E0B3BB" stroke-width="0.5"/>
+
+          <!-- Right page (daily) -->
+          <rect x="228" y="4" width="208" height="332" rx="4" fill="white" filter="url(#pageShadow)"/>
+          <rect x="228" y="4" width="208" height="332" rx="4" fill="none" stroke="#E0B3BB" stroke-width="0.5"/>
+
+          <!-- Right header -->
+          <rect x="240" y="16" width="184" height="28" rx="2" fill="#EDD9B0"/>
+          <text x="332" y="35" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="14" font-style="italic" fill="#9E7A42">Daily Focus</text>
+
+          <!-- Priority section -->
+          <text x="240" y="60" font-family="Jost,sans-serif" font-size="7" fill="#8A6F78" letter-spacing="1">TOP 3 PRIORITIES</text>
+          <circle cx="247" cy="73" r="5" fill="none" stroke="#E0B3BB" stroke-width="0.8"/>
+          <rect x="258" y="70" width="120" height="0.5" fill="#E8DCCC"/>
+          <circle cx="247" cy="87" r="5" fill="none" stroke="#E0B3BB" stroke-width="0.8"/>
+          <rect x="258" y="84" width="120" height="0.5" fill="#E8DCCC"/>
+          <circle cx="247" cy="101" r="5" fill="none" stroke="#E0B3BB" stroke-width="0.8"/>
+          <rect x="258" y="98" width="120" height="0.5" fill="#E8DCCC"/>
+
+          <!-- Schedule -->
+          <text x="240" y="122" font-family="Jost,sans-serif" font-size="7" fill="#8A6F78" letter-spacing="1">SCHEDULE</text>
+          <g font-family="Jost,sans-serif" font-size="7" fill="#C4879A">
+            <text x="240" y="137">7 AM</text><rect x="264" y="133" width="156" height="0.5" fill="#E8DCCC"/>
+            <text x="240" y="151">8 AM</text><rect x="264" y="147" width="156" height="0.5" fill="#E8DCCC"/>
+            <text x="240" y="165">9 AM</text><rect x="264" y="161" width="156" height="0.5" fill="#E8DCCC"/>
+            <text x="240" y="179">10 AM</text><rect x="264" y="175" width="156" height="0.5" fill="#E8DCCC"/>
+            <text x="240" y="193">11 AM</text><rect x="264" y="189" width="156" height="0.5" fill="#E8DCCC"/>
+            <text x="240" y="207">12 PM</text><rect x="264" y="203" width="156" height="0.5" fill="#E8DCCC"/>
+            <text x="240" y="221">1 PM</text><rect x="264" y="217" width="156" height="0.5" fill="#E8DCCC"/>
+            <text x="240" y="235">2 PM</text><rect x="264" y="231" width="156" height="0.5" fill="#E8DCCC"/>
+          </g>
+
+          <!-- Event bar example -->
+          <rect x="264" y="133" width="80" height="13" rx="2" fill="#F2D4D7" opacity="0.8"/>
+          <text x="268" y="143" font-family="Jost,sans-serif" font-size="6" fill="#9E5F72">Team Meeting</text>
+
+          <!-- Habit mini-tracker -->
+          <text x="240" y="260" font-family="Jost,sans-serif" font-size="7" fill="#8A6F78" letter-spacing="1">HABITS</text>
+          <g>
+            <rect x="240" y="266" width="12" height="12" rx="2" fill="#F5EDE0" stroke="#E0B3BB" stroke-width="0.5"/>
+            <rect x="256" y="266" width="12" height="12" rx="2" fill="#F2D4D7" stroke="#E0B3BB" stroke-width="0.5"/>
+            <rect x="272" y="266" width="12" height="12" rx="2" fill="#EDD9B0" stroke="#C9A96E" stroke-width="0.5"/>
+            <rect x="288" y="266" width="12" height="12" rx="2" fill="#F5EDE0" stroke="#E0B3BB" stroke-width="0.5"/>
+            <rect x="304" y="266" width="12" height="12" rx="2" fill="#F2D4D7" stroke="#E0B3BB" stroke-width="0.5"/>
+            <text x="322" y="276" font-family="Jost,sans-serif" font-size="7" fill="#C4879A">+3 more</text>
+          </g>
+
+          <!-- Evening reflection -->
+          <text x="240" y="298" font-family="Jost,sans-serif" font-size="7" fill="#8A6F78" letter-spacing="1">EVENING REFLECTION</text>
+          <rect x="240" y="304" width="184" height="22" rx="3" fill="#FAF0F1" stroke="#E0B3BB" stroke-width="0.5"/>
+
+          <!-- Center binding line -->
+          <line x1="220" y1="4" x2="220" y2="336" stroke="#E0B3BB" stroke-width="1"/>
+        </svg>
+        <div class="spread-shadow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF STRIP -->
+<div class="proof-strip">
+  <div class="proof-inner">
+    <div class="proof-item"><div class="dot"></div>7 thoughtful sections</div>
+    <div class="proof-item"><div class="dot"></div>Undated — use any year</div>
+    <div class="proof-item"><div class="dot"></div>4 formats included</div>
+    <div class="proof-item"><div class="dot"></div>A5 compact & portable</div>
+    <div class="proof-item"><div class="dot"></div>Print + Digital bundle</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Thoughtfully Designed</span>
+      <h2 class="section-title">Everything she <em>needs</em></h2>
+      <p class="section-sub">Seven carefully curated sections for the woman balancing ambition, wellness, and everything in between.</p>
+    </div>
+    <div class="features-grid reveal">
+      <div class="feature-tile">
+        <div class="feature-icon"><i class="ti ti-calendar" aria-hidden="true"></i></div>
+        <div class="feature-name">Calendar</div>
+        <div class="feature-desc">Monthly overview and daily spreads. Undated so you begin on your terms, any time of year.</div>
+      </div>
+      <div class="feature-tile">
+        <div class="feature-icon"><i class="ti ti-checkbox" aria-hidden="true"></i></div>
+        <div class="feature-name">To-Do Lists</div>
+        <div class="feature-desc">Priority focus, brain dump, and project task views — capture everything, act on what matters.</div>
+      </div>
+      <div class="feature-tile">
+        <div class="feature-icon"><i class="ti ti-target" aria-hidden="true"></i></div>
+        <div class="feature-name">Goals</div>
+        <div class="feature-desc">Annual vision, quarterly sprints, and milestone staircases to keep you moving forward.</div>
+      </div>
+      <div class="feature-tile">
+        <div class="feature-icon"><i class="ti ti-notebook" aria-hidden="true"></i></div>
+        <div class="feature-name">Notes</div>
+        <div class="feature-desc">Lined, dot grid, blank, and Cornell layouts — space to think, sketch, and grow.</div>
+      </div>
+      <div class="feature-tile">
+        <div class="feature-icon"><i class="ti ti-flame" aria-hidden="true"></i></div>
+        <div class="feature-name">Habits & Trackers</div>
+        <div class="feature-desc">Water, sleep, mood, exercise, and gratitude pre-set, plus blank custom rows for your own goals.</div>
+      </div>
+      <div class="feature-tile">
+        <div class="feature-icon"><i class="ti ti-moon" aria-hidden="true"></i></div>
+        <div class="feature-name">Reflections</div>
+        <div class="feature-desc">Morning and evening prompts, weekly check-ins, and monthly reviews to anchor your mindset.</div>
+      </div>
+      <div class="feature-tile">
+        <div class="feature-icon"><i class="ti ti-plane" aria-hidden="true"></i></div>
+        <div class="feature-name">Travel Log</div>
+        <div class="feature-desc">Trip planning spreads, daily travel journals, packing checklists, and memory-keeping pages.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYOUTS -->
+<section class="layouts">
+  <div class="container">
+    <div class="layouts-inner">
+      <div class="layouts-text reveal">
+        <div class="section-head">
+          <span class="section-eyebrow">Flexible Layouts</span>
+          <h2 class="section-title">Daily <em>&</em> Monthly</h2>
+          <p class="section-sub">Every section includes 4+ template options so you can plan the way your mind actually works.</p>
+        </div>
+        <div class="layout-tabs">
+          <div class="ltab active" onclick="switchTab(this,'monthly')">Monthly</div>
+          <div class="ltab" onclick="switchTab(this,'daily')">Daily</div>
+          <div class="ltab" onclick="switchTab(this,'weekly')">Weekly</div>
+        </div>
+        <ul class="layout-list" id="layoutList">
+          <li>Monthly grid — classic calendar view</li>
+          <li>Monthly + weekly spread</li>
+          <li>Perpetual monthly (undated)</li>
+          <li>Monthly bird's eye + sidebar notes</li>
+        </ul>
+      </div>
+      <div class="reveal" style="display:flex;justify-content:center;">
+        <div class="pages-stack">
+          <div class="page-card">
+            <div class="pc-header gold"></div>
+            <div class="pc-line"></div><div class="pc-line s"></div>
+            <div class="pc-grid">
+              <div class="pc-cell">S</div><div class="pc-cell">M</div><div class="pc-cell">T</div><div class="pc-cell">W</div><div class="pc-cell">T</div><div class="pc-cell">F</div><div class="pc-cell">S</div>
+              <div class="pc-cell"></div><div class="pc-cell"></div><div class="pc-cell"></div><div class="pc-cell m"></div><div class="pc-cell"></div><div class="pc-cell"></div><div class="pc-cell"></div>
+              <div class="pc-cell"></div><div class="pc-cell m"></div><div class="pc-cell"></div><div class="pc-cell"></div><div class="pc-cell"></div><div class="pc-cell"></div><div class="pc-cell"></div>
+              <div class="pc-cell"></div><div class="pc-cell"></div><div class="pc-cell"></div><div class="pc-cell"></div><div class="pc-cell m"></div><div class="pc-cell"></div><div class="pc-cell"></div>
+            </div>
+          </div>
+          <div class="page-card">
+            <div class="pc-header"></div>
+            <div class="pc-line"></div><div class="pc-line"></div><div class="pc-line s"></div>
+            <div class="pc-line"></div><div class="pc-line s"></div><div class="pc-line"></div>
+          </div>
+          <div class="page-card">
+            <div class="pc-header" style="background:#F2D4D7;"></div>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <div style="flex:0 0 40px;">
+                <div style="height:4px;background:#C4879A;border-radius:1px;margin-bottom:3px;font-size:5px;color:#9E5F72;display:flex;align-items:center;padding:0 2px;">7am</div>
+                <div style="height:4px;background:#E8DCCC;border-radius:1px;margin-bottom:3px;"></div>
+                <div style="height:4px;background:#EDD9B0;border-radius:1px;margin-bottom:3px;"></div>
+                <div style="height:4px;background:#E8DCCC;border-radius:1px;margin-bottom:3px;"></div>
+                <div style="height:4px;background:#F2D4D7;border-radius:1px;margin-bottom:3px;"></div>
+              </div>
+              <div style="flex:1;">
+                <div class="pc-line" style="margin-bottom:3px;"></div>
+                <div class="pc-line s" style="margin-bottom:3px;"></div>
+                <div class="pc-line" style="margin-bottom:3px;"></div>
+                <div class="pc-line s" style="margin-bottom:3px;"></div>
+                <div class="pc-line" style="margin-bottom:3px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIDE -->
+<section class="inside" id="inside">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Complete System</span>
+      <h2 class="section-title">What's <em>inside</em></h2>
+      <p class="section-sub">A complete life and work planning system in one beautifully bound volume.</p>
+    </div>
+    <div class="inside-grid reveal">
+      <div class="inside-item">
+        <div class="inside-num">01</div>
+        <div class="inside-body">
+          <div class="inside-name">Calendar</div>
+          <div class="inside-desc">Monthly + daily layouts, undated. 4 template styles per view.</div>
+        </div>
+      </div>
+      <div class="inside-item">
+        <div class="inside-num">02</div>
+        <div class="inside-body">
+          <div class="inside-name">To-Do Lists</div>
+          <div class="inside-desc">Priority focus, brain dump, project boards, and master lists.</div>
+        </div>
+      </div>
+      <div class="inside-item">
+        <div class="inside-num">03</div>
+        <div class="inside-body">
+          <div class="inside-name">Goals</div>
+          <div class="inside-desc">Annual vision, quarterly sprints, 90-day plans, milestone maps.</div>
+        </div>
+      </div>
+      <div class="inside-item">
+        <div class="inside-num">04</div>
+        <div class="inside-body">
+          <div class="inside-name">Notes</div>
+          <div class="inside-desc">Lined, dot grid, blank open, and Cornell layouts included.</div>
+        </div>
+      </div>
+      <div class="inside-item">
+        <div class="inside-num">05</div>
+        <div class="inside-body">
+          <div class="inside-name">Habits & Trackers</div>
+          <div class="inside-desc">Pre-set wellness habits plus fully customizable blank tracker rows.</div>
+        </div>
+      </div>
+      <div class="inside-item">
+        <div class="inside-num">06</div>
+        <div class="inside-body">
+          <div class="inside-name">Reflections</div>
+          <div class="inside-desc">Morning prompts, evening wind-down, weekly and monthly reviews.</div>
+        </div>
+      </div>
+      <div class="inside-item">
+        <div class="inside-num">07</div>
+        <div class="inside-body">
+          <div class="inside-name">Travel Log</div>
+          <div class="inside-desc">Trip planning, daily travel journals, packing lists, and memory keeping.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATS -->
+<section class="formats" id="formats">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Four Ways to Plan</span>
+      <h2 class="section-title">Every <em>format</em> included</h2>
+      <p class="section-sub" style="color:rgba(242,212,215,0.6);">One purchase, four complete versions. Use them all or give one as a gift.</p>
+    </div>
+    <div class="formats-grid reveal">
+      <div class="format-card">
+        <span class="format-icon"><i class="ti ti-file-text" aria-hidden="true"></i></span>
+        <div class="format-name">A5 Print PDF</div>
+        <div class="format-desc">Print at home or at your local print shop. Crop marks and bleed included. Portrait A5 format.</div>
+        <div class="format-tag">Print Ready</div>
+      </div>
+      <div class="format-card">
+        <span class="format-icon"><i class="ti ti-device-tablet" aria-hidden="true"></i></span>
+        <div class="format-name">GoodNotes / iPad</div>
+        <div class="format-desc">Hyperlinked tabs, digital sticker sheet, and tap-to-navigate section index. Dark mode ready.</div>
+        <div class="format-tag">Digital PDF</div>
+      </div>
+      <div class="format-card">
+        <span class="format-icon"><i class="ti ti-layout" aria-hidden="true"></i></span>
+        <div class="format-name">Notion Template</div>
+        <div class="format-desc">7 linked database sections, multiple views, shareable link. Duplicate to your workspace instantly.</div>
+        <div class="format-tag">Web / Desktop</div>
+      </div>
+      <div class="format-card">
+        <span class="format-icon"><i class="ti ti-world" aria-hidden="true"></i></span>
+        <div class="format-name">Web App</div>
+        <div class="format-desc">Mobile-friendly browser app. Works on any device, no install needed. Download any page to print.</div>
+        <div class="format-tag">Any Device</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">She Said It Best</span>
+      <h2 class="section-title">Women who <em>live</em> by it</h2>
+    </div>
+    <div class="testimonials-grid reveal">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Finally a planner that understands I have a career, a family, a wellness practice, and big dreams — all at once."</p>
+        <div class="testi-name">Vanessa T. — Executive Director</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The undated format is a game-changer. I start fresh every month without guilt. The blush and gold palette is absolutely stunning."</p>
+        <div class="testi-name">Monique L. — Educator & Entrepreneur</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I bought the bundle and use the GoodNotes version daily and print specific pages for my desk. Worth every penny."</p>
+        <div class="testi-name">Reyna C. — Healthcare Leader</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <span class="section-eyebrow">Get the Full Planner</span>
+      <h2 class="section-title" style="font-size:clamp(36px,5vw,60px);">Your <em>golden hours</em><br>start now</h2>
+      <div class="cta-price">
+        <span class="cta-amount">$27</span>
+        <span class="cta-label">one-time · all 4 formats included</span>
+      </div>
+      <p class="cta-includes">A5 Print PDF · GoodNotes iPad PDF · Notion Template · Web App</p>
+      <div class="cta-actions">
+        <a href="#" class="btn-buy" onclick="event.preventDefault(); alert('Link your Etsy or Gumroad shop URL here.')">
+          Shop Now — $27
+        </a>
+        <button class="btn-ghost" onclick="openModal()">Download Free Sample First</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Golden <span>Hours</span></span>
+  <p class="footer-tagline">Plan with purpose. Live with intention.</p>
+  <div class="footer-links">
+    <a href="#features">Features</a>
+    <a href="#inside">Inside</a>
+    <a href="#formats">Formats</a>
+    <a href="#" onclick="openModal(); return false;">Free Sample</a>
+    <a href="#">Contact</a>
+  </div>
+  <p class="footer-copy">© 2026 Golden Hours. All rights reserved.</p>
+</footer>
+
+<!-- SAMPLE DOWNLOAD MODAL -->
+<div class="modal-backdrop" id="sampleModal" onclick="closeModalOutside(event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+    <div id="modalForm">
+      <h3 class="modal-title" id="modalTitle">Your free sample is ready</h3>
+      <p class="modal-sub">Enter your name and email — we'll send 5 sample pages straight to your inbox.</p>
+      <div class="modal-field">
+        <label for="sampleName">First Name</label>
+        <input type="text" id="sampleName" placeholder="e.g. Rosalyn" />
+      </div>
+      <div class="modal-field">
+        <label for="sampleEmail">Email Address</label>
+        <input type="email" id="sampleEmail" placeholder="hello@youremail.com" />
+      </div>
+      <button class="modal-submit" onclick="submitSample()">Send My Free Sample →</button>
+      <p class="modal-note">No spam. Unsubscribe anytime. We protect your privacy.</p>
+    </div>
+    <div id="modalSuccess" class="modal-success" style="display:none;">
+      <div class="big-icon"><i class="ti ti-mail" aria-hidden="true"></i></div>
+      <h3 class="modal-title" style="margin-bottom:0.5rem;">On its way!</h3>
+      <p>Check your inbox for your free Golden Hours sample pages. We can't wait for you to see them.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Layout tab switcher
+  const layouts = {
+    monthly: ['Monthly grid — classic calendar view','Monthly + weekly spread','Perpetual monthly (undated)','Monthly bird\'s eye + sidebar notes'],
+    daily:   ['Daily 3-priority focus','Time-blocked hourly schedule','Morning & evening split','Minimal daily (minimal version)'],
+    weekly:  ['Weekly overview spread','5-day work week layout','Weekend + weekday split','Weekly review + preview']
+  };
+  function switchTab(el, key) {
+    document.querySelectorAll('.ltab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    const list = document.getElementById('layoutList');
+    list.innerHTML = layouts[key].map(i => `<li>${i}</li>`).join('');
+  }
+
+  // Modal
+  function openModal() {
+    document.getElementById('sampleModal').classList.add('open');
+    document.getElementById('modalForm').style.display = 'block';
+    document.getElementById('modalSuccess').style.display = 'none';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('sampleModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('sampleModal')) closeModal();
+  }
+  function submitSample() {
+    const name = document.getElementById('sampleName').value.trim();
+    const email = document.getElementById('sampleEmail').value.trim();
+    if (!name || !email) { alert('Please enter your name and email.'); return; }
+    document.getElementById('modalForm').style.display = 'none';
+    document.getElementById('modalSuccess').style.display = 'block';
+    // Connect to your email service (Mailchimp, ConvertKit, etc.) here
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
